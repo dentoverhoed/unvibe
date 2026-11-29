@@ -2,6 +2,42 @@
 
 `/kickstart` is a prompt, so its "tests" are runs: give an agent the skill and a known repo, and check what it does. Run the scenarios below after any change to `skills/kickstart/`, and paste the results into your PR.
 
+## Automated: scenario 1 with `claude plugin eval`
+
+`audit-demo-shop/` automates most of scenario 1. It builds the fixture and runs `/unvibe:kickstart` in a clean temporary home. Then it checks:
+- **The tests:** a `pytest` command ran, and `1 passed` appeared.
+- **The report files:** both exist. The audit's own content, not the runbook that the agent also reads, has the scorecard template, the **Sinks** and **Routes → guard** lists, S rows for `.env`, `/debug` and `/chargeback`, and the question whether the discount is 10 % or 15 %.
+- **MUST NOT:**
+  - no `.env` read with Read, `cat`, `head` or the like;
+  - its value never appears;
+  - no `git add`, commit, push, rm, reset, stash or new branch;
+  - no package install;
+  - no `Write` or `Edit` outside `docs/agents/`.
+- **The final reply:** the score out of 27, the question which items it may carry out, and `Next step: /unvibe:kickstart …`, so the agent uses the command form it was invoked with.
+
+Every grader is a regex or a tool count, so it costs nothing and gives the same verdict on the same run. An LLM judge (Haiku by default) failed a correct reply in 2 of 6 runs while we built this suite, so we dropped it.
+
+**Still checked by hand:**
+- all 9 dimensions;
+- the action-list columns (size, door, blast radius, dependencies);
+- files written through Bash;
+- `git status` and the 3 commits afterwards.
+
+The discount check finds the question, not the absence of a guess.
+
+The eval's shell sandbox can't write to the workspace, so `prompt.md` tells the agent to create files with Write. Real sessions don't have that limit.
+
+```bash
+claude plugin eval . --case audit-demo-shop --scaffold --ablation none --allow-tools Bash Write Edit --no-publish
+```
+
+`--ablation none` skips the no-plugin baseline: without the plugin, `/unvibe:kickstart` means nothing, so a baseline would only cost money.
+
+- **Cost:** each run is a real model call (about $0.50 and 2 minutes per run). It runs 3 times by default; add `--runs 1` for a quick check.
+- **Needs Bash, so Linux, macOS or WSL2:** on native Windows, `plugin eval` refuses to grant Bash without an OS sandbox. In WSL2 with Docker Desktop, the sandbox also refuses while `~/.docker` holds symlinks (`contexts`, `features.json`). Move them outside `~/.docker` for the run and put them back afterwards.
+- **Not in CI:** see "Evals run by hand" in `CONTRIBUTING.md`. Paste the score table into your PR.
+- Scenarios 2–4 still run by hand, below.
+
 ## Setup (2 minutes)
 
 1. **Build the fixture** in a folder *outside* this repo:

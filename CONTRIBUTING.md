@@ -37,9 +37,10 @@ Proposals that reopen these are welcome, but they need new evidence.
 
 | Decision | Why | Rejected |
 |---|---|---|
-| Install by **copying** (`scripts/install.py`) | The installed skill changes only when you run the script, never because a branch with half-finished edits is checked out | A symlink or junction to the repo. A Claude Code plugin is deferred, not rejected. |
+| Install by **copying** (`scripts/install.py`) | The installed skill changes only when you run the script, never because a branch with half-finished edits is checked out | A symlink or junction to the repo |
+| **Also a plugin**, next to the copy install | The repo root is a plugin and its own marketplace (`.claude-plugin/`), so users can install without cloning. Plugin skills are namespaced (`/unvibe:kickstart`), so the copy install stays for anyone who wants plain `/kickstart`. Bump `version` in `plugin.json` with each release: users stay on their cached copy until it changes. | Plugin only, which would rename the command for everyone |
 | **No markdownlint** | All 353 hits were style rules (line length, blank lines). Reformatting the runbook costs context and catches nothing that breaks. | Linting with most rules disabled. `check_skill.py` checks structure instead. |
-| **Evals run by hand**, not in CI | Each run costs tokens, and a person has to judge behaviour. The results go into the PR. | A `claude -p` runner on every push |
+| **Evals run by hand**, not in CI | Each run costs tokens, and a person has to judge behaviour. The results go into the PR. Scenario 1 is also a `claude plugin eval` suite with deterministic graders. It saves the manual steps, but you still start it yourself. | A `claude -p` runner, or the eval suite, on every push |
 | A **word budget**, not a fixed cap | It sits just above today's size, so raising it is a visible, explained change in a PR | A hard cap with lots of slack, which never bites |
 | The fixture is **generated**, not committed | A nested git repo with a committed `.env` can't live cleanly inside this repo. Fixed dates keep its hashes stable. | A git bundle or tarball, which is binary and unreviewable |
 | External links are checked **weekly** | A flaky site should never block a contribution. Relative links are checked on every PR. | Lychee on every PR |

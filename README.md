@@ -254,6 +254,14 @@ This installs into `~/.claude/skills/kickstart` on macOS, Linux and Windows. Use
 
 Then open any repo in a new session and type **`/kickstart`**.
 
+**Or as a Claude Code plugin** (Claude Code 2.1.275 or later), without cloning:
+
+```text
+/plugin install unvibe --marketplace dentoverhoed/unvibe
+```
+
+Plugin skills carry the plugin's name, so you type **`/unvibe:kickstart`** (`/unvibe:kickstart again`, `/unvibe:kickstart S1`, …). Updates are manual: `/plugin marketplace update unvibe`. Both installs can live side by side.
+
 ## FAQ
 
 **Will it rewrite my project?**
