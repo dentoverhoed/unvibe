@@ -171,14 +171,15 @@ Running the tool once end to end proves this step is done.
 ### H — Harness
 - **Keep CLAUDE.md lean:** well under 200 lines, ideally around 60.
   - **In it:** commands, misleading spots, decisions that can't be read from the code, and rules that had to be corrected twice.
-  - **Not in it:** folder structure, architecture explanations, copies of scripts; the agent looks those up itself.
-  - **Pointers** to everything else are descriptive, e.g. `docs/solutions/: solved problems by category, with YAML frontmatter`. Don't write "ALWAYS READ ...".
+  - **Not in it:** folder structure, architecture explanations, copies of scripts.
+  - **Pointers** to everything else are descriptive, e.g. `docs/solutions/: solved problems by category, with YAML frontmatter`.
   - Only an `AGENTS.md` exists? Put `@AGENTS.md` in CLAUDE.md, or keep a single source.
-  - Personal notes go in `CLAUDE.local.md`, which is gitignored.
+  - Personal notes: `CLAUDE.local.md` (gitignored).
 - **Phrase rules positively** ("use X"), not as prohibitions. Don't use CAPITALS or IMPORTANT; a rule that keeps being ignored belongs in a hook or a check.
-- **Propose hooks and permissions** in the project-level `.claude/settings.json`: derive the commands from the repo, show the diff, check with `/hooks` after applying, and check the schema against the current Claude Code docs. On Windows, hooks run in Git Bash, or in PowerShell if Git Bash is missing: set `"shell": "bash"` on a hook that needs bash, and test on the team's machines.
+- **Propose hooks and permissions** in the project-level `.claude/settings.json`: derive the commands from the repo, show the diff, check with `/hooks` after applying, and check the schema against the current Claude Code docs. On Windows, set `"shell": "bash"` on a hook that needs bash, and test on the team's machines.
 
   - **For example:** `permissions.deny`: `Read(./.env)`, `Read(./.env.*)`, `Read(./secrets/**)`; `permissions.ask`: `Bash(git push *)`; a `hooks.Stop` command hook like `npm run typecheck 1>&2 || exit 2`, so the agent can't report "done" while the check fails.
+  - **Deny rules aren't a boundary:** they block `cat .env` but miss `grep -r` and scripts; also propose the sandbox (macOS, Linux, WSL2; not native Windows).
   - **Edit-time blocks:** PreToolUse hooks that exit 2 on `Edit|Write` of protected files (migrations, lockfiles, `.git/`, locked tests) or new forbidden imports, and on `Bash` for `git commit --no-verify` (permission patterns are fragile for flags). Prove each with a violating and a clean stdin payload (exit 2, then 0). Bash writes bypass them; the Stop hook and CI stay the backstop. Optional: a formatter after every edit (PostToolUse).
 - **Branch protection on `main`** before any scheduled or cloud agents run.
 
