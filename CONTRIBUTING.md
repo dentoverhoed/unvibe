@@ -44,6 +44,9 @@ Proposals that reopen these are welcome, but they need new evidence.
 | The fixture is **generated**, not committed | A nested git repo with a committed `.env` can't live cleanly inside this repo. Fixed dates keep its hashes stable. | A git bundle or tarball, which is binary and unreviewable |
 | External links are checked **weekly** | A flaky site should never block a contribution. Relative links are checked on every PR. | Lychee on every PR |
 | **No auto-merge**, including Dependabot | Every change to the skill or CI gets a human decision | Auto-merging two-way doors |
+| **No Supabase/Firebase rule** in the security scan | "Routes → guard" already covers apps whose browser talks to the database: both blind audits of a planted Supabase app listed every table and bucket with its real policy. They found 6/6 (no RLS, `using (true)` on personal data, a public bucket, the service-role key in a `VITE_` variable, CORS reflecting any origin), with no false alarm on 3 controls. | A dedicated RLS/Firebase-rules step |
+| **No LLM-feature rule** in the security scan | Both blind audits of a planted support app put every LLM tool in "Routes → guard", traced ticket text through the prompt to the tools and to `innerHTML`, and found 6/6: the lethal trifecta, model output as HTML, a refund tool without approval, SSRF via `fetch_url`, limits only in the prompt, and client-set `max_tokens`. They raised no false alarm on 3 controls. | A dedicated prompt-injection / OWASP LLM step |
+| **`again` is not grounded further** on the previous report | Four blind re-audits of the demo shop. On unchanged code, 0 of 27 criteria flipped and all 16 IDs kept their meaning. After three commits, both runs caught Tests −1 and Harness +1 although the total stayed 4. Both showed S2 as done and gave new items new IDs. Per-criterion evidence already does what grounding would add. | Factory's grounding on the previous report |
 
 ## License
 
