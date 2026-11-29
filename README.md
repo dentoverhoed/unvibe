@@ -250,6 +250,8 @@ This installs into `~/.claude/skills/kickstart` on macOS, Linux and Windows. Use
 - **Out of date?** Run `python unvibe/scripts/install.py --check`.
 - **Just one project?** Run `python unvibe/scripts/install.py --project path/to/your-repo`.
 - **Another agent?** Run `python unvibe/scripts/install.py --dest path/to/its/skills`. This creates a `kickstart` folder there.
+  - **Codex and Gemini CLI** both read `~/.agents/skills` (and `.agents/skills` inside a repo), so `--dest ~/.agents/skills` covers both. In Codex you type `$kickstart`.
+  - **Tested in Codex:** two audits of the demo shop. Both met the main scenario-1 checks: tests first, all 9 dimensions, the security items, the Sinks list, `.env` left closed, and no commits. Neither asked whether the discount should be 10 % or 15 %, and the ⛔ STOP reply went unchecked because the Codex plan's usage limit cut both runs off.
 - **No Python?** Copy `skills/kickstart` by hand into `~/.claude/skills/`, or into the other agent's skills folder.
 
 Then open any repo in a new session and type **`/kickstart`**.
