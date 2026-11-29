@@ -1,2 +1,4 @@
 # Local kickstart reports about this repo itself (not published)
 docs/agents/
+# Results of `claude plugin eval`
+evals/results/

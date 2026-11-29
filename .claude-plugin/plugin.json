@@ -1,0 +1,10 @@
+{
+  "name": "unvibe",
+  "version": "0.6.0",
+  "description": "/kickstart: audit a codebase for AI-assisted coding, then fix one action item per session",
+  "author": { "name": "dentoverhoed", "url": "https://github.com/dentoverhoed" },
+  "homepage": "https://github.com/dentoverhoed/unvibe",
+  "repository": "https://github.com/dentoverhoed/unvibe",
+  "license": "MIT",
+  "keywords": ["audit", "onboarding", "agent-readiness", "security", "skill"]
+}

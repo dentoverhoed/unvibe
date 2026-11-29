@@ -1,0 +1,12 @@
+{
+  "name": "unvibe",
+  "description": "The unvibe plugin: the /kickstart skill for auditing and setting up a codebase for AI-assisted coding",
+  "owner": { "name": "dentoverhoed", "url": "https://github.com/dentoverhoed" },
+  "plugins": [
+    {
+      "name": "unvibe",
+      "source": "./",
+      "description": "/kickstart: audit a codebase for AI-assisted coding, then fix one action item per session"
+    }
+  ]
+}

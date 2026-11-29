@@ -7,7 +7,8 @@ The product is a prompt: `skills/kickstart/SKILL.md` routes to sections of `skil
 - Lint: `ruff check .` (rules in `ruff.toml`: real bugs, not style; install with `pip install -r requirements-dev.txt`).
 - Fixture: `python examples/make_demo_shop.py <folder outside this repo>`. It prints `HEAD: b7fc963 | self-test: 1 passed`.
 - Install: `python scripts/install.py`, or `--check` to see what's out of date. Tests: `python scripts/test_install.py`, which needs a clean `skills/kickstart/`.
-- Evals: the scenarios and MUST / MUST NOT tables are in `evals/README.md`.
+- Evals: the scenarios and MUST / MUST NOT tables are in `evals/README.md`. Scenario 1 also runs as `claude plugin eval . --case audit-demo-shop --scaffold --ablation none --allow-tools Bash Write Edit --no-publish`. It costs about $0.50 per run, and needs Linux, macOS or WSL2.
+- Plugin: the repo root is a plugin and its own marketplace (`.claude-plugin/`). Check with `claude plugin validate .`. Its warning that the root CLAUDE.md isn't loaded is expected: this file is for contributors, not plugin users. Bump `version` in `plugin.json` with each release.
 - Stop hook: `.claude/settings.json` runs the checks before you end a turn. If they fail, fix them first.
 - Review: use the read-only `reviewer` agent in `.claude/agents/` on a skill diff, in a fresh context.
 
