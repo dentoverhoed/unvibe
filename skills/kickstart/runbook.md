@@ -105,7 +105,7 @@ Cover at least these points:
 ## Phase 2 — Report and choice
 
 1. Write `docs/agents/audit-YYYY-MM-DD.md` from the template in **Appendix C**.
-2. Build a **prioritised action list** in the default order below, adjusted to what you found. **Every item gets** an ID (e.g. `F1`), what and why (audit evidence), a size (S/M/L), its door (one-way / two-way), blast radius, and the IDs it depends on (e.g. CI depends on a dependency manifest).
+2. Build a **prioritised action list** in the default order below, adjusted to what you found. **Every item gets** an ID (e.g. `F1`), what and why (audit evidence), a size (S/M/L), its door (one-way / two-way), blast radius, and the IDs it depends on.
 
 | Order | Block | Why first |
 |---|---|---|
@@ -121,7 +121,7 @@ Cover at least these points:
 
 3. Update `kickstart-status.md`.
 
-⛔ **STOP.** Show a summary of at most 15 lines: the scorecard and the top 5 action items. Ask which action items may be carried out.
+⛔ **STOP.** Show a summary as SKILL.md's final-answer table describes. Ask which action items may be carried out.
 
 ---
 
@@ -285,6 +285,7 @@ Per point, the evidence says `met`, `not met` (verifiably absent) or `(unverifie
 # Audit <project> — YYYY-MM-DD @ <commit>
 
 ## Summary (max 10 lines)
+Open S items: <n> · Action items done: <x>/<y> (from the status file)
 ## Scorecard (Appendix B criteria: met / not met / unverified per point)
 ## Commands (test / single test file / typecheck / lint / build / start)
 ## Codebase map

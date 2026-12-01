@@ -35,7 +35,7 @@ The full procedure is in `runbook.md`, the daily workflow in `workflow.md`, both
 
 | After | Final answer |
 |---|---|
-| Phase 2 | At most 15 lines: scorecard, top 5 action items with IDs, and the choice question. Then: "Next step: `/kickstart <ID>`". |
+| Phase 2 | At most 15 lines: scorecard, open S items, top 5 action items with IDs, and the choice question. Then: "Next step: `/kickstart <ID>`". |
 | Phase 3 | What was done, the evidence that it works, a link to the branch or PR, and the next ID from the status. |
 
 Commands follow how the user invoked the skill (`/kickstart` or `/unvibe:kickstart`).
